@@ -110,3 +110,7 @@ accounts with drush (passwords made for the job); the suite only logs in.
 
 * Issues: <https://www.drupal.org/project/issues/webassets>
 * Source: <https://git.drupalcode.org/project/webassets>
+
+## Sponsor
+
+This project is free and open source. If it helps your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps the Webship projects working with every new Drupal release.
