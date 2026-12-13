@@ -24,6 +24,8 @@ composer:
   variables:
     # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
     _LENIENT_ALLOW_LIST: "focal_point,media_remote_audio,media_remote_image,display_builder"
+    # The Drupal 12 info patches of webship/patches for those modules (see .gitlab-ci/).
+    _COMPOSER_PATCHES_FILE: "patches-drupal-12.json"
     IGNORE_PROJECT_DRUPAL_CORE_VERSION: 0
 
 .composer-base:
