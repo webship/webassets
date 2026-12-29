@@ -8,9 +8,6 @@
     },
     "drupal/media_remote_image": {
       "Issue #3600119: Automated Drupal 12 compatibility fixes for media_remote_image 1.0.x-dev": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/media_remote_image--2026-10-01--3600119--mr-2.patch"
-    },
-    "drupal/display_builder": {
-      "Issue #3620792: D12: htmx4 compatibility (core_version_requirement only, re-rolled for 1.0.0-beta12)": "https://raw.githubusercontent.com/webship/patches/refs/heads/patches/display_builder--2026-12-16--3620792--mr-460--1-0-0-beta12.patch"
     }
   }
 }

@@ -9,21 +9,18 @@ include:
 # No yarn.lock is committed; Yarn 4 defaults to immutable installs and would
 # refuse to create one. Allow lockfile creation in CI for every job.
 variables:
-  # Build and test with Drupal 12 and PHP 8.5: the project requires Drupal ^12.
-  DRUPAL_CORE: "^12"
-  # The CI templates give the composer job their stable core (11.5); _TARGET_CORE wins.
-  _TARGET_CORE: "^12"
-  _TARGET_PHP: "8.5"
+  # Build and test with Drupal 12 (set in the composer job below) and PHP 8.6: the project requires Drupal ^12.
+  _TARGET_PHP: "8.6"
   YARN_ENABLE_IMMUTABLE_INSTALLS: "false"
 
-# Override the default composer job: it installs the core release the CI
-# templates call stable and ignores the module's own core constraint, so the
-# DRUPAL_CORE above never reached it. With the constraint kept, Composer takes
-# the newest Drupal 11.4 that PHP 8.5 allows, as in the other Web modules.
+# Override the default composer job: the CI templates give it their stable core
+# release; build Drupal 12 here, with the module's own core constraint kept.
 composer:
   variables:
+    # The CI templates give the composer job their stable core (11.5): build Drupal 12.
+    DRUPAL_CORE: "^12"
     # Modules without a Drupal 12 release yet: the Drupal Lenient Composer plugin lets them in.
-    _LENIENT_ALLOW_LIST: "focal_point,media_remote_audio,media_remote_image,display_builder"
+    _LENIENT_ALLOW_LIST: "focal_point,media_remote_audio,media_remote_image"
     # The Drupal 12 info patches of webship/patches for those modules (see .gitlab-ci/).
     _COMPOSER_PATCHES_FILE: "patches-drupal-12.json"
     IGNORE_PROJECT_DRUPAL_CORE_VERSION: 0
